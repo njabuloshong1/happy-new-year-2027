@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy New Year from Njabulo</title>
+<meta name="claude:search" content="A New Year 2027 greeting card for friends and family. It counts down to midnight wherever the viewer is, launches fireworks when tapped, plays a cheerful tune and lets each person open six small wishes. Coral, plum and yellow with a waving cartoon character. Greetings in English, Chinese and siSwati. Like an interactive e-card.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Happy New Year from Njabulo"><meta property="og:description" content="A little New Year surprise for you. 新年快樂！">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Noto+Sans+TC:wght@500;700&display=swap">
+<style>
+:root{--coral:#ff6b4a;--plum:#3a1140;--sun:#ffd84a;--cream:#fff4ea}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:var(--plum);color:#fff;font:500 18px/1.5 Fredoka,"Noto Sans TC","PingFang TC",sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{line-height:1.05;font-weight:700;text-wrap:balance}h2{font-size:clamp(34px,6vw,52px)}
+[lang|=zh]{line-height:1.7}.in{max-width:1000px;margin:auto;padding:0 20px}
+button{font:700 17px Fredoka,"Noto Sans TC",sans-serif;min-height:50px;padding:0 24px;border:0;border-radius:25px;background:var(--sun);color:var(--plum);cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}svg{overflow:visible}
+svg :is(.bob,.hd,.bl,.tw){transform-box:fill-box}
+.bob{animation:bob 1.2s ease-in-out infinite alternate;transform-origin:50% 100%}.hd{animation:hd 2s ease-in-out infinite alternate;transform-origin:50% 100%}.bl{animation:bl 4s infinite;transform-origin:50% 50%}.tw{animation:tw .5s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes bob{to{transform:translateY(-6px) scale(.985,1.02)}}@keyframes hd{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}@keyframes bl{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}@keyframes tw{from{transform:scale(.8)}to{transform:scale(1.15)}}@keyframes hop{from{transform:scale(1.08,.9)}to{transform:translateY(-20px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:relative;min-height:100svh;background:var(--coral);overflow:hidden;display:grid;grid-template-rows:auto 1fr;cursor:pointer;touch-action:manipulation}
+.top canvas{position:absolute;inset:0;width:100%;height:100%}
+.top .txt{position:relative;text-align:center;padding:36px 20px 0;display:grid;gap:8px;justify-items:center}
+.top h1{font-size:clamp(46px,11vw,104px)}#to{font-size:22px;overflow-wrap:anywhere}
+#clock{font-weight:700;font-size:clamp(38px,10vw,72px);line-height:1.1;color:var(--plum);font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}.btns button+button{background:#fff}
+#hero{align-self:end;position:relative;width:100%;height:clamp(300px,46svh,520px);pointer-events:none}#hero svg{width:100%;height:100%;display:block}
+</style>
+<header class="top" id="top"><canvas id="sky" aria-hidden="true"></canvas>
+<div class="txt"><p id="to">Dear friends and family,</p><h1 id="t1">2027 is almost here</h1><p lang="zh-Hant" id="t2">2027 快到了</p><div id="clock">00:00:00</div><p id="t3">until midnight where you are</p>
+<div class="btns"><button type="button" id="fire">Launch fireworks 放煙火</button><button type="button" id="song" aria-pressed="false">Play music 播放音樂</button></div></div>
+<div id="hero"></div></header>
+<main>
+<style>
+.msg{padding:clamp(64px,11vw,120px) 0}.msg .in{max-width:760px;display:grid;gap:20px}.msg p{font-size:20px}.msg [lang]{color:#ffd9cc}
+</style>
+<section class="msg"><div class="in">
+<h2>Thank you for being part of my 2026.</h2>
+<p>This year I celebrated my graduation and learned a lot about life. I didn't do any of it alone. Every message, every call, every laugh and every meal together helped me more than you know.</p>
+<p lang="zh-Hant">今年我參加了畢業典禮，也學到了很多。這一路上，我從來不是一個人。你們的每一則訊息、每一通電話、每一次歡笑和每一頓飯，對我的幫助都比你們想像的還要多。</p>
+<p>Near or far, you are in my heart. I hope 2027 is kind to you.</p>
+<p lang="zh-Hant">不論遠近，你們都在我心裡。願 2027 年溫柔地對待你們。</p>
+</div></section>
+<style>
+.wish{background:var(--sun);color:var(--plum);padding:clamp(60px,10vw,110px) 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.grid button{border-radius:26px;background:var(--cream);min-height:218px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;line-height:1.3;transition:background .3s}
+.grid svg{width:92px;height:92px;flex:none;animation:hop .8s ease-in-out infinite alternate}.grid button:nth-child(even) svg{animation-delay:-.4s}
+.grid .o{background:var(--coral);color:#fff}.grid .o svg{width:58px;height:58px}.grid small{font:500 15px/1.5 "Noto Sans TC",sans-serif}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+<section class="wish"><div class="in"><h2>Tap one and take a wish</h2><p lang="zh-Hant">點一個，帶走一份祝福</p><div class="grid" id="grid"></div></div></section>
+<style>
+.end{background:var(--coral);text-align:center;padding:clamp(70px,12vw,130px) 0}.end .in{display:grid;gap:14px;justify-items:center}
+.end h2{font-size:clamp(38px,8vw,76px)}.end .z{font-weight:700;font-size:clamp(30px,6vw,52px);line-height:1.2;color:var(--sun)}.end .w{font-weight:700;font-size:clamp(24px,5vw,40px);line-height:1.2;color:var(--plum)}
+.gang{display:flex;gap:18px;margin-top:12px}.gang svg{width:88px;height:88px;animation:hop .6s ease-in-out infinite alternate}.gang svg:nth-child(2){animation-delay:-.6s}
+</style>
+<section class="end"><div class="in"><h2>Happy New Year!</h2><p class="z" lang="zh-Hant">新年快樂！</p><p class="w" lang="ss">Umnyaka lomusha lomuhle!</p><p>With love,<br>Njabulo</p><div class="gang" id="gang"></div></div></section>
+</main>
+<script src="art.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+// A name after # in the link greets one person: ...#Mom or ...#Auntie-Thandi
+const who=()=>{let n='';try{n=decodeURIComponent(location.hash.slice(1))}catch(e){}n=n.replace(/[-_+]+/g,' ').trim().slice(0,30);$('to').textContent=n?`Dear ${n},`:'Dear friends and family,'};who();addEventListener('hashchange',who);
+const sp=(x,y)=>`<path d="M${x} ${y}v-24" stroke="#fff" stroke-width="6"/><path class="tw" d="M${x} ${y-54}l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="${GOLD}"/>`;
+$('hero').innerHTML=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Cartoon of Njabulo waving a sparkler in a party hat"><path d="M-900 262q1100-70 2200 0v60H-900z" fill="#3a1140"/>${N(200,284,1.62,{top:'#fff',pants:'#4d6fa3',hat:'party',mood:'laugh',R:[34,-116],L:[-36,-104],hold:sp(34,-112)})}<svg x="52" y="196" width="76" height="76" viewBox="0 0 120 120">${CUTE.ball.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><svg x="276" y="196" width="76" height="76" viewBox="0 0 120 120">${CUTE.heart.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></svg>`;
+$('gang').innerHTML=CUTE.ball+CUTE.heart;
+const W=[['heart','Love','愛','May you always feel loved, even on quiet days.','願你在平凡的日子裡，也總是被愛著。'],['apr','Rest','休息','May you have slow mornings and warm cups.','願你有慢慢來的早晨，和一杯暖暖的茶。'],['may','Success','成功','May the thing you are working on finally work.','願你努力的事，終於開花結果。'],['sep','Adventure','冒險','May you go somewhere that makes you say wow.','願你去一個讓你驚嘆的地方。'],['jul','Good food','美食','May your table be full, and every chair taken.','願你的餐桌豐盛，身邊坐滿了人。'],['ball','Fun','快樂','May you win some, lose some and laugh a lot.','願你有輸有贏，笑聲不斷。']];
+$('grid').innerHTML=W.map(([k,a,b],i)=>`<button type="button" data-i="${i}" aria-expanded="false">${CUTE[k]}<span>${a}</span><small lang="zh-Hant">${b}</small></button>`).join('');
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=W[b.dataset.i],o=b.classList.toggle('o');b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=o?w[3]:w[1];b.querySelector('small').textContent=o?w[4]:w[2]};
+const a=new Audio('music.mp3');a.loop=true;
+$('song').onclick=async()=>{const b=$('song');try{if(a.paused){await a.play();b.textContent='Pause music 暫停音樂'}else{a.pause();b.textContent='Play music 播放音樂'}b.setAttribute('aria-pressed',!a.paused)}catch(e){b.textContent='Tap again 再按一次'}};
+const c=$('sky'),x=c.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,col=['#ffd84a','#fff','#3a1140','#ffb3c8','#7a1f5c'];let done=false,vis=true,w,h,ps=[],run=false,tk=0;
+const size=()=>{const d=Math.min(2,devicePixelRatio||1);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)};const skyRo=new ResizeObserver(size);skyRo.observe(c);size();
+const tick=()=>{x.clearRect(0,0,w,h);ps=ps.filter(p=>p.l>0);for(const p of ps){p.x+=p.u;p.y+=p.v;p.v+=.025;p.u*=.985;p.v*=.985;p.l-=.011;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.k;x.beginPath();x.arc(p.x,p.y,2.8,0,7);x.fill()}x.globalAlpha=1;if(ps.length)requestAnimationFrame(tick);else run=false};
+const burst=(X,Y)=>{const k=col[Math.random()*5|0],n=calm?36:84,s=2.2+Math.random()*2.6;for(let i=0;i<n;i++){const t=Math.random()*6.283,v=s*Math.sqrt(Math.random());ps.push({x:X,y:Y,u:Math.cos(t)*v,v:Math.sin(t)*v,l:1,k})}if(ps.length>1300)ps.splice(0,ps.length-1300);if(!run){run=true;requestAnimationFrame(tick)}};
+const rnd=()=>burst(w*(.08+.84*Math.random()),h*(.06+.5*Math.random())),show=n=>{for(let i=0;i<n;i++)setTimeout(rnd,i*300)};
+$('top').onclick=e=>{const b=e.target.closest('button');if(b){if(b.id=='fire')show(9);return}const r=c.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top)};
+new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:.2}).observe(c);
+const end=new Date(2027,0,1).getTime();
+const clock=()=>{const s=Math.ceil((end-Date.now())/1000);if(s<=0){if(!done){done=true;$('t1').textContent='Happy New Year!';$('t2').textContent='新年快樂！';$('clock').textContent='2027';$('t3').textContent='We made it!';show(calm?2:14)}else if(vis&&!calm&&++tk%3==0)rnd();return}
+$('clock').textContent=[s/3600|0,(s%3600)/60|0,s%60].map(n=>String(n).padStart(2,'0')).join(':')};clock();setInterval(clock,1000);if(!done&&!calm)show(3);
+}
+</script>
+</body>
+</html>
