@@ -28,8 +28,8 @@ svg :is(.bob,.hd,.bl,.tw){transform-box:fill-box}
 .top .txt{position:relative;text-align:center;padding:36px 20px 0;display:grid;gap:8px;justify-items:center}
 .top h1{font-size:clamp(46px,11vw,104px)}#to{font-size:22px;overflow-wrap:anywhere}
 #clock{font-weight:700;font-size:clamp(38px,10vw,72px);line-height:1.1;color:var(--plum);font-variant-numeric:tabular-nums}
-.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}#yt{width:min(340px,86vw);height:200px;border-radius:20px;overflow:hidden;background:var(--plum);margin-top:8px}#yt iframe{width:100%;height:100%;display:block;border:0}#yt[hidden]{display:none}#hint{font-size:16px;padding-bottom:34px}#hint a{display:inline-block;color:var(--plum);background:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:25px}
-#hero{align-self:end;position:relative;width:100%;height:clamp(270px,34svh,420px);pointer-events:none}#hero svg{width:100%;height:100%;display:block}
+#snd{position:absolute;top:14px;right:14px;width:48px;min-height:48px;padding:0;border-radius:50%;background:#fff;font-size:24px}#snd.m{opacity:.55;text-decoration:line-through}
+#hero{align-self:end;position:relative;width:100%;height:clamp(320px,52svh,560px);pointer-events:none}#hero svg{width:100%;height:100%;display:block}
 </style>
 <style>
 #gift{position:fixed;inset:0;z-index:20;width:100%;border-radius:0;background:var(--sun);color:var(--plum);display:grid;place-content:center;justify-items:center;gap:18px;font-size:34px;line-height:1.2;padding:24px;transition:opacity .5s,transform .5s}
@@ -38,7 +38,8 @@ svg :is(.bob,.hd,.bl,.tw){transform-box:fill-box}
 <button type="button" id="gift"><svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#3a1140" stroke-width="7" stroke-linejoin="round"><rect x="28" y="88" width="144" height="98" rx="10" fill="#ff6b4a"/><rect x="16" y="62" width="168" height="36" rx="9" fill="#ff8a6e"/><path d="M100 62v124" stroke="#fff" stroke-width="24" stroke-linecap="butt"/><path d="M100 60C60 66 40 40 56 26s42 6 44 34c2-28 28-48 44-34s-4 40-44 34z" fill="#fff"/></g><circle cx="66" cy="132" r="7" fill="#3a1140"/><circle cx="134" cy="132" r="7" fill="#3a1140"/></svg><span>Tap to open</span><small lang="zh-Hant">點我打開</small></button>
 <header class="top" id="top"><canvas id="sky" aria-hidden="true"></canvas>
 <div class="txt"><p id="to">Dear friends and family,</p><h1 id="t1">2027 is almost here</h1><p lang="zh-Hant" id="t2">2027 快到了</p><div id="clock">00:00:00</div><p id="t3">until midnight where you are</p>
-<div class="btns"><button type="button" id="fire">Launch fireworks 放煙火</button></div><div id="yt"><div id="player"></div></div><p id="hint">♪ G-DRAGON, TAKE ME</p></div>
+</div>
+<button type="button" id="snd" aria-label="Turn music off">♪</button>
 <div id="hero"></div></header>
 <main>
 <style>
@@ -63,9 +64,10 @@ svg :is(.bob,.hd,.bl,.tw){transform-box:fill-box}
 <style>
 .end{background:var(--coral);text-align:center;padding:clamp(70px,12vw,130px) 0}.end .in{display:grid;gap:14px;justify-items:center}
 .end h2{font-size:clamp(38px,8vw,76px)}.end .z{font-weight:700;font-size:clamp(30px,6vw,52px);line-height:1.2;color:var(--sun)}.end .w{font-weight:700;font-size:clamp(24px,5vw,40px);line-height:1.2;color:var(--plum)}
+#ps{margin-top:14px}#ps a{color:#fff;font-weight:700}
 .gang{display:flex;gap:18px;margin-top:12px}.gang svg{width:88px;height:88px;animation:hop .6s ease-in-out infinite alternate}.gang svg:nth-child(2){animation-delay:-.6s}
 </style>
-<section class="end"><div class="in"><h2>Happy New Year!</h2><p class="z" lang="zh-Hant">新年快樂！</p><p class="w" lang="ss">Umnyaka lomusha lomuhle!</p><p>With love,<br>Njabulo</p><div class="gang" id="gang"></div></div></section>
+<section class="end"><div class="in"><h2>Happy New Year!</h2><p class="z" lang="zh-Hant">新年快樂！</p><p class="w" lang="ss">Umnyaka lomusha lomuhle!</p><p>With love,<br>Njabulo</p><div class="gang" id="gang"></div><p id="ps">My song tonight 我今晚的歌<br><a href="https://www.youtube.com/watch?v=IgIqM68qvF0" target="_blank" rel="noopener">♪ G-DRAGON, TAKE ME</a></p></div></section>
 </main>
 <script src="art.js"></script>
 <script>
@@ -79,18 +81,16 @@ $('gang').innerHTML=CUTE.ball+CUTE.heart;
 const W=[['heart','Love','愛','May you always feel loved, even on quiet days.','願你在平凡的日子裡，也總是被愛著。'],['apr','Rest','休息','May you have slow mornings and warm cups.','願你有慢慢來的早晨，和一杯暖暖的茶。'],['may','Success','成功','May the thing you are working on finally work.','願你努力的事，終於開花結果。'],['sep','Adventure','冒險','May you go somewhere that makes you say wow.','願你去一個讓你驚嘆的地方。'],['jul','Good food','美食','May your table be full, and every chair taken.','願你的餐桌豐盛，身邊坐滿了人。'],['ball','Fun','快樂','May you win some, lose some and laugh a lot.','願你有輸有贏，笑聲不斷。']];
 $('grid').innerHTML=W.map(([k,a,b],i)=>`<button type="button" data-i="${i}" aria-expanded="false">${CUTE[k]}<span>${a}</span><small lang="zh-Hant">${b}</small></button>`).join('');
 $('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=W[b.dataset.i],o=b.classList.toggle('o');b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=o?w[3]:w[1];b.querySelector('small').textContent=o?w[4]:w[2]};
-// The song plays from the artist's official YouTube upload.
-let yt=null,want=false,bad=false;const tune=new Audio('music.mp3');tune.loop=true;const backup=()=>{bad=true;$('yt').hidden=true;$('hint').innerHTML='<a href="https://www.youtube.com/watch?v=IgIqM68qvF0" target="_blank" rel="noopener">♪ Play TAKE ME on YouTube 在 YouTube 聽</a>';if(want)tune.play().catch(()=>{})};
-const ID='IgIqM68qvF0',hint=t=>{$('hint').textContent=t},go=()=>{want=true;tune.muted=true;tune.play().then(()=>{if(!bad)tune.pause();tune.currentTime=0;tune.muted=false}).catch(()=>{tune.muted=false});if(bad)return backup();setTimeout(()=>{if(!yt)backup()},5000);if(yt&&yt.playVideo){yt.playVideo();setTimeout(()=>{if(!bad&&yt.getPlayerState&&![1,3].includes(yt.getPlayerState()))hint('Tap ▶ to play the song 按 ▶ 播放歌曲')},3000)}};
-window.onYouTubeIframeAPIReady=()=>{const p=new YT.Player('player',{width:'100%',height:'100%',videoId:ID,playerVars:{playsinline:1,rel:0,loop:1,playlist:ID},events:{onReady(){yt=p;if(want&&!bad)p.playVideo()},onStateChange(e){if(e.data==1)hint('♪ G-DRAGON, TAKE ME')},onError(){backup()}}})};
-{const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.append(t)}
-$('gift').onclick=()=>{go();$('gift').classList.add('off');setTimeout(()=>$('gift').remove(),600);show(calm?2:10);if(!calm)setInterval(()=>{if(vis&&!document.hidden)rnd()},1000)};
+const tune=new Audio('music.mp3');tune.loop=true;
+$('snd').onclick=()=>{const on=tune.paused;if(on)tune.play().catch(()=>{});else tune.pause();$('snd').classList.toggle('m',!on);$('snd').setAttribute('aria-label',on?'Turn music off':'Turn music on')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)tune.pause();else if(started&&!$('snd').classList.contains('m'))tune.play().catch(()=>{})});let started=false;
+$('gift').onclick=()=>{started=true;tune.play().catch(()=>{});$('gift').classList.add('off');setTimeout(()=>$('gift').remove(),600);show(calm?2:10);if(!calm)setInterval(()=>{if(vis&&!document.hidden)rnd()},900)};
 const c=$('sky'),x=c.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,col=['#ffd84a','#fff','#3a1140','#ffb3c8','#7a1f5c'];let done=false,vis=true,w,h,ps=[],run=false;
 const size=()=>{const d=Math.min(2,devicePixelRatio||1);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)};const skyRo=new ResizeObserver(size);skyRo.observe(c);size();
 const tick=()=>{x.clearRect(0,0,w,h);ps=ps.filter(p=>p.l>0);for(const p of ps){p.x+=p.u;p.y+=p.v;p.v+=.025;p.u*=.985;p.v*=.985;p.l-=.011;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.k;x.beginPath();x.arc(p.x,p.y,2.8,0,7);x.fill()}x.globalAlpha=1;if(ps.length)requestAnimationFrame(tick);else run=false};
 const burst=(X,Y)=>{const k=col[Math.random()*5|0],n=calm?36:84,s=2.2+Math.random()*2.6;for(let i=0;i<n;i++){const t=Math.random()*6.283,v=s*Math.sqrt(Math.random());ps.push({x:X,y:Y,u:Math.cos(t)*v,v:Math.sin(t)*v,l:1,k})}if(ps.length>1300)ps.splice(0,ps.length-1300);if(!run){run=true;requestAnimationFrame(tick)}};
 const rnd=()=>burst(w*(.08+.84*Math.random()),h*(.06+.5*Math.random())),show=n=>{for(let i=0;i<n;i++)setTimeout(rnd,i*300)};
-$('top').onclick=e=>{const b=e.target.closest('button,a');if(b){if(b.id=='fire')show(9);return}const r=c.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top)};
+$('top').onclick=e=>{if(e.target.closest('button'))return;const r=c.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top)};
 new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:.2}).observe(c);
 const end=new Date(2027,0,1).getTime();
 const clock=()=>{const s=Math.ceil((end-Date.now())/1000);if(s<=0){if(!done){done=true;$('t1').textContent='Happy New Year!';$('t2').textContent='新年快樂！';$('clock').textContent='2027';$('t3').textContent='We made it!';show(calm?2:14)}return}
